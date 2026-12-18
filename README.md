@@ -1,6 +1,6 @@
 # Aditya Paruchuri - Portfolio
 
-A modern, interactive portfolio website featuring a binary matrix spotlight background and "Virtual Me" — an AI chat avatar backed by Cloudflare Workers AI. Built with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion, and deployed to Cloudflare Workers.
+A modern, interactive portfolio website featuring a binary matrix spotlight background and "Virtual Me" — an AI chat avatar backed by Cloudflare Workers AI. Built with Next.js 16, TypeScript, Tailwind CSS, and Framer Motion, and deployed to Cloudflare Workers.
 
 ## Features
 
@@ -15,7 +15,7 @@ A modern, interactive portfolio website featuring a binary matrix spotlight back
 
 ## Tech Stack
 
-- **Framework**: Next.js 15 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS
 - **Graphics**: HTML5 Canvas
