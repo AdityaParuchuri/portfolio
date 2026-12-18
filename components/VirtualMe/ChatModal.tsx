@@ -3,16 +3,14 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, Send, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { useVirtualMeChat } from "./useVirtualMeChat";
+import { useChat } from "./ChatProvider";
 import ChatAvatar from "./ChatAvatar";
+import StarterChips from "./StarterChips";
+import { STARTER_QUESTIONS } from "./starterQuestions";
 
-interface ChatModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
-
-export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
-  const { messages, status, error, sendMessage, retryLastMessage } = useVirtualMeChat();
+export default function ChatModal() {
+  const { isOpen, closeChat: onClose, chat, sharedAvatarFlight } = useChat();
+  const { messages, status, error, sendMessage, retryLastMessage } = chat;
   const [input, setInput] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
   const isNearBottomRef = useRef(true);
@@ -76,7 +74,7 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
               </button>
             </div>
 
-            <ChatAvatar />
+            <ChatAvatar sharedFlight={sharedAvatarFlight} />
 
             <div
               ref={scrollRef}
@@ -84,9 +82,17 @@ export default function ChatModal({ isOpen, onClose }: ChatModalProps) {
               className="space-y-3 max-h-80 overflow-y-auto mb-4 pr-1 no-scrollbar"
             >
               {messages.length === 0 && status !== "thinking" && (
-                <p className="text-sm text-fg/65">
-                  Ask me anything about my background, projects, or experience.
-                </p>
+                <div className="space-y-3">
+                  <p className="text-sm text-fg/65">
+                    Ask me anything about my background, projects, or experience.
+                    Not sure where to start? Try one of these:
+                  </p>
+                  <StarterChips
+                    questions={STARTER_QUESTIONS}
+                    onPick={(question) => void sendMessage(question)}
+                    disabled={isBusy}
+                  />
+                </div>
               )}
 
               {messages.map((turn, i) => (

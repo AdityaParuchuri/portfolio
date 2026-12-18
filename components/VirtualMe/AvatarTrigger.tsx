@@ -46,15 +46,19 @@ export default function AvatarTrigger({ onOpen }: AvatarTriggerProps) {
           />
         </div>
       </motion.div>
-      <motion.p
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0, transition: { duration: 0.15 } }}
         transition={{ delay: 0.8, duration: 0.8 }}
-        className="animate-text-pulse mt-3 text-xs font-bold text-fg/85"
+        className="mt-3 inline-flex items-center gap-2 rounded-full glass border border-fg/10 px-3 py-1.5 text-sm font-medium text-fg/90 transition-colors duration-200 group-hover:bg-fg/10"
       >
-        Tap To Interact
-      </motion.p>
+        <span className="relative flex h-2.5 w-2.5" aria-hidden>
+          <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 animate-ping motion-reduce:animate-none" />
+          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+        </span>
+        Ask me anything
+      </motion.div>
     </motion.div>
   );
 }
