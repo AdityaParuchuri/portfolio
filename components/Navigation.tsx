@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import ThemeToggle from "./ThemeToggle";
@@ -9,6 +11,9 @@ import ThemeToggle from "./ThemeToggle";
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+  const router = useRouter();
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,15 +23,25 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // On the home page, scroll to the section; from any other page, go home
+  // first (the browser then jumps to the #hash once the page has rendered).
   const scrollToSection = (sectionId: string) => {
+    setIsMobileMenuOpen(false);
+    if (!isHome) {
+      router.push(sectionId === "home" ? "/" : `/#${sectionId}`);
+      return;
+    }
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
-      setIsMobileMenuOpen(false);
     }
   };
 
   const navItems = ["About", "Projects", "Contact"];
+  const resumeLinkClass = (extra: string) =>
+    `${extra} transition-colors duration-200 ${
+      pathname === "/resume" ? "text-fg" : "text-fg/85 hover:text-fg"
+    }`;
 
   return (
     <nav
@@ -64,6 +79,13 @@ export default function Navigation() {
                   {item}
                 </button>
               ))}
+              <Link
+                href="/resume"
+                className={resumeLinkClass("")}
+                aria-current={pathname === "/resume" ? "page" : undefined}
+              >
+                Resume
+              </Link>
               <ThemeToggle />
             </div>
           </div>
@@ -104,6 +126,16 @@ export default function Navigation() {
                   {item}
                 </button>
               ))}
+              <Link
+                href="/resume"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={resumeLinkClass(
+                  "block w-full text-left px-3 py-2 rounded-md hover:bg-fg/10"
+                )}
+                aria-current={pathname === "/resume" ? "page" : undefined}
+              >
+                Resume
+              </Link>
             </div>
           </motion.div>
         )}
