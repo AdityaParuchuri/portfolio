@@ -1,0 +1,8 @@
+{
+  // Used by `next build` (see next.config.mjs). The tests type-check against
+  // the built worker and a local .dev.vars, neither of which exist on a clean
+  // checkout (e.g. a Cloudflare build), and vitest runs them without
+  // type-checking anyway. The editor still uses tsconfig.json, tests included.
+  "extends": "./tsconfig.json",
+  "exclude": ["node_modules", "tests"]
+}
