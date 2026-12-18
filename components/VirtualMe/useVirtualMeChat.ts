@@ -7,7 +7,17 @@ export interface ChatTurn {
   content: string;
 }
 
-type ChatStatus = "idle" | "thinking" | "streaming" | "error" | "capped" | "unavailable";
+export type ChatStatus = "idle" | "thinking" | "streaming" | "error" | "capped" | "unavailable";
+
+// True while the chat can't accept another message (in flight, or ended).
+export function isChatBusy(status: ChatStatus): boolean {
+  return (
+    status === "thinking" ||
+    status === "streaming" ||
+    status === "capped" ||
+    status === "unavailable"
+  );
+}
 
 interface ChatState {
   messages: ChatTurn[];
